@@ -5,9 +5,19 @@ import connectDB from './db/index.js';
 dotenv.config({
     path:"./.env"
 });
-let port =process.env.port;
+let port =process.env.port || 8000; 
 const app=express()
 connectDB()
+.then(()=>{
+    app.listen(port,()=>{
+        console.log("server is up");
+        
+    })
+})
+.catch((err)=>{
+    console.log("Mongo connection error");
+    
+})
 
 /*import mongoose from 'mongoose';
 ;(async ()=>{
@@ -27,7 +37,3 @@ app.get('/',(req,res)=>{
 })
 
 
-app.listen(port,()=>{
-    console.log("server is up");
-    
-})
