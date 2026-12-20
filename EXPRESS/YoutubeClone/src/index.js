@@ -1,16 +1,20 @@
 import express from 'express';
 import dotenv from 'dotenv';
 import connectDB from './db/index.js';
-
+import app from './app.js';
+let a= 22;
 dotenv.config({
     path:"./.env"
 });
 let port =process.env.port || 8000; 
-const app=express()
+
 connectDB()
 .then(()=>{
-    app.listen(port,()=>{
-        console.log("server is up");
+    
+    app.listen(port,(req,res)=>{
+        console.log("server is up and the port is ", port);
+        
+
         
     })
 })
@@ -33,7 +37,8 @@ console.log("Db connected");
 })()*/
 
 app.get('/',(req,res)=>{
-    res.send("<body style=\"background-color:#212121; color:white\"> Hi every body</body>");
-})
+    res.send("<body style=\"background-color:#212121; color:white\"><h1> Hi there welcome to my server</h1></body>");
+});
+
 
 
