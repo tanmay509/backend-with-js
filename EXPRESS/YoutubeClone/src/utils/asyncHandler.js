@@ -3,10 +3,12 @@ const asynHandler=(fn)=>{
         try {
             await fn(req,res,next)
         } catch (error) {
-            res.status(error.code || 500).json({
+            console.error("Request failed:", error);
+            const statusCode = error.statusCode || 500;
+            res.status(statusCode).json({
                 success:false,
-                messege:error.messege
-            })  
+                message: error.message || "Something went wrong"
+            })
         }
     }
 
