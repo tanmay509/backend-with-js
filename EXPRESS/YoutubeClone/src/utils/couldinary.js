@@ -15,6 +15,7 @@ const uploadToCloudnaru = async function(localFilePath){
         const responce = await cloudinary.uploader.upload(localFilePath,{
             resource_type:auto
         });
+        return responce;
         console.log(responce)
     } catch (error) {
         fs.unlinkSync(localFilePath);
